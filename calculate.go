@@ -22,8 +22,10 @@ func LoadAllAlgorithms() error {
 	return nil
 }
 
-func CalculateGraphResiliency() (float64, map[string]float64, string) {
-	if AppInfraGraph.Betweenness == nil {
+func CalculateGraphResiliency(g *Graph) (float64, map[string]float64, string) {
+	if g != nil {
+		AppInfraGraph = g
+	} else if AppInfraGraph.Betweenness == nil {
 		LoadAllAlgorithms()
 	}
 	n := AppInfraGraph.NodeCount()

@@ -47,7 +47,7 @@ func runScoreCommand(cmd *cobra.Command, args []string, nodespath string, edgesp
 	}
 
 	// calculate scores
-	rScore, normalizedInfo, recommendation := rscore.CalculateGraphResiliency()
+	rScore, normalizedInfo, recommendation := rscore.CalculateGraphResiliency(nil)
 	nodeScores := rscore.CalculateNodeCriticalness()
 
 	// display results
