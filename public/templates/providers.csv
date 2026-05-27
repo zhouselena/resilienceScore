@@ -18,6 +18,8 @@ AWS Database,DynamoDB (On-Demand),0.80,Serverless no capacity planning 99.99% SL
 AWS Database,DynamoDB Global Tables,0.93,Multi-region active-active extremely high availability
 AWS Database,ElastiCache (single node),0.35,In-memory no persistence by default single point of failure
 AWS Database,ElastiCache (cluster mode),0.70,Sharding + replicas automatic failover
+AWS Database,MemoryDB for Redis (single region),0.76,Redis-compatible with durable multi-AZ persistence; 99.99% SLA; faster failover than ElastiCache cluster
+AWS Database,MemoryDB for Redis (multi-region),0.88,Active-active cross-region Redis; microsecond reads globally; low RPO; ideal for session and game state
 AWS Networking & Edge,Application Load Balancer,0.80,Managed multi-AZ 99.99% SLA
 AWS Networking & Edge,Network Load Balancer,0.82,Same SLA lower latency handles volatile traffic better
 AWS Networking & Edge,API Gateway (Regional),0.72,Managed scales automatically no multi-region by default
@@ -42,6 +44,8 @@ Cloudflare,Enterprise,0.88,Full SLA dedicated support advanced security Argo rou
 Cloudflare,Workers (edge compute),0.82,0ms cold start global fault-isolated per-PoP
 Cloudflare,R2,0.75,S3-compatible no egress fees replicated
 Cloudflare,Zero Trust (Access/Tunnel),0.80,No public IP exposure identity-aware proxy
+Cloudflare,Spectrum,0.83,Layer 4 TCP/UDP DDoS protection and anycast proxy; ideal for game server traffic; no L7 WAF
+Cloudflare,Magic Transit,0.85,BGP-based DDoS absorption for entire IP prefixes; protects all ports and protocols; anycast routing
 Azure,VM (single instance),0.50,99.9% SLA with premium storage
 Azure,VM (Availability Set),0.68,Fault/update domain separation
 Azure,VM (Availability Zone),0.75,Physical zone separation 99.99% SLA
@@ -78,3 +82,29 @@ Auth0,B2C,0.72,Managed identity 99.9% SLA
 Auth0,Enterprise/Private Cloud,0.85,Dedicated infrastructure higher SLA
 Stripe,Payment Processing,0.88,99.9999% historical uptime redundant processing
 PagerDuty,Incident Management,0.80,Multi-region high availability
+AWS Storage,S3 Glacier Instant Retrieval,0.50,Archive tier with millisecond retrieval; not suitable for real-time primary storage
+AWS Storage,S3 One Zone-IA,0.55,Single AZ; 99.5% availability SLA; appropriate only for reproducible or secondary data
+AWS Storage,S3 Intelligent-Tiering,0.83,Same 11 9s durability and 99.99% availability as Standard; auto cost-tiering with no retrieval penalties
+AWS Storage,S3 Standard,0.85,11 9s durability; 99.99% availability SLA; multi-AZ by default; versioning and cross-region replication available
+AWS Outposts,Outposts Servers,0.62,Smaller 1U/2U form factor; less internal redundancy; inherits all premises power and uplink dependency risk
+AWS Outposts,Outposts Rack,0.72,Full AWS infrastructure at on-premises or edge location; local latency advantage but dependent on premises power and uplink connectivity
+Amazon GameLift,GameLift Anywhere,0.65,Orchestration layer on custom compute; session management handled by GameLift but resilience depends entirely on underlying hardware
+Amazon GameLift,GameLift (single region),0.72,Managed game server lifecycle with auto-scaling and session-based allocation; single-region failure risk
+Amazon GameLift,GameLift (multi-region FleetIQ),0.82,Cross-region fleet with Spot and On-Demand mix; automatic regional failover; optimizes for both cost and latency
+AWS Security,Shield Standard,0.60,Always-on L3/L4 DDoS detection included free; no SLA and no access to dedicated DDoS Response Team
+AWS Security,WAF (Managed Rules),0.75,OWASP top-10 protection on ALB/CloudFront/API Gateway; managed rule updates; can generate false positives requiring tuning
+AWS Security,Secrets Manager,0.80,Automatic secret rotation; cross-region replication; fine-grained IAM; CloudTrail audit trail
+AWS Security,Shield Advanced,0.87,SLA-backed 24/7 DDoS Response Team; financial cost protection; integrates with WAF and Route 53 health-based routing
+AWS Observability,OpenSearch (single AZ),0.55,Powerful log analytics and full-text search; single AZ is a SPOF for operational visibility during incidents
+AWS Observability,CloudWatch (standard),0.72,Native AWS metrics/logs/alarms with 15-month retention; tightly integrated but less flexible dashboards than third-party
+AWS Observability,CloudWatch (Container Insights),0.75,EKS/ECS-specific auto-discovered metrics and dashboards; multi-AZ native; enhanced container and pod-level visibility
+AWS Observability,OpenSearch (multi-AZ with standby),0.75,Three-AZ deployment with dedicated standby; 99.99% SLA; automatic failover; suitable for production log analytics
+Datadog,Pro,0.75,Full-stack observability across metrics/logs/traces; 99.9% SLA; 15-month metric retention; multi-cloud support
+Datadog,Enterprise,0.82,SAML SSO; unlimited custom metrics; dedicated support; higher SLA commitments; audit trail and compliance features
+Private Network,Co-location (single DC),0.45,Single physical data center; complete service loss on facility failure; hardware refresh and power fully on operator
+Private Network,Co-location (multi-DC),0.70,Multiple physical facilities with cross-DC redundancy; hardware-dependent reliability; manual or scripted failover typically required
+Private Network,Private BGP (single PoP),0.65,Single point of presence with direct ISP peering; routing control advantage but no geographic redundancy
+Private Network,Private BGP (multi-PoP),0.85,Custom-operated BGP network with multiple geographically distributed PoPs; direct ISP peering; full routing control at the cost of significant operational overhead
+Riot Network,Riot Direct BGP,0.85,Privately-operated anycast BGP network with direct ISP peering across global PoPs; full routing control; requires significant operational overhead
+Custom DNS,Self-managed (single region),0.40,Single-region self-operated DNS; no 100% SLA; manual failover; historically prone to ISP resolver compatibility issues
+Custom DNS,Self-managed (multi-region),0.60,Multi-region self-operated DNS with geographic redundancy; improved failover but still requires manual intervention

@@ -10,6 +10,7 @@ type Node struct {
 	Type 			string 				// "functional" or "provider"
 	OutNeighbours 	map[string]*Node
 	InNeighbours 	map[string]*Node
+	Provider 		string
 	ServiceTier		string
     TechScore    	float64 			// 0.0–1.0, loaded from providers CSV
 }

@@ -50,14 +50,17 @@ func Load(nodespath string, edgespath string) (*Graph, error) {
 		}
 		name := strings.TrimSpace(record[0])
 		nodeType := strings.TrimSpace(record[1])
+		provider := ""
 		serviceTier := ""
-		if len(record) >= 3 {
-			serviceTier = strings.TrimSpace(record[2])
+		if len(record) >= 4 {
+			provider = strings.TrimSpace(record[2])
+			serviceTier = strings.TrimSpace(record[3])
 		}
 		node, err := g.AddNode(name, nodeType)
 		if err != nil {
 			return nil, fmt.Errorf("nodes csv line %d: failed to add node: %w", i+2, err)
 		}
+		node.Provider = provider
 		node.ServiceTier = serviceTier
 	}
 
@@ -111,7 +114,7 @@ func LoadTechScores(g *Graph, providerspath string) error {
     defer f.Close()
 
     r := csv.NewReader(f)
-    if _, err := r.Read(); err != nil { // skip header
+    if _, err := r.Read(); err != nil {
         return fmt.Errorf("failed to read providers header: %w", err)
     }
     records, err := r.ReadAll()
@@ -119,31 +122,35 @@ func LoadTechScores(g *Graph, providerspath string) error {
         return fmt.Errorf("failed to parse providers csv: %w", err)
     }
 
-    // Build lookup: "Service/Tier" -> score
+    // Build lookup: "provider|tier" -> score (both lowercased)
     lookup := make(map[string]float64)
     for _, record := range records {
         if len(record) < 3 {
             continue
         }
-        tier := strings.TrimSpace(record[1])
+        provider := strings.ToLower(strings.TrimSpace(record[0]))
+        tier := strings.ToLower(strings.TrimSpace(record[1]))
         score, err := strconv.ParseFloat(strings.TrimSpace(record[2]), 64)
         if err != nil {
             continue
         }
-        lookup[tier] = score
+        lookup[provider+"|"+tier] = score
     }
 
     // Assign scores to nodes
     for _, node := range g.Nodes {
         if node.Type == "functional" || node.ServiceTier == "" {
-            node.TechScore = 1.0 // functional nodes are not penalized
+            node.TechScore = 1.0
             continue
         }
-        if score, ok := lookup[node.ServiceTier]; ok {
+        provider := strings.ToLower(strings.TrimSpace(node.Provider))
+        tier := strings.ToLower(strings.TrimSpace(node.ServiceTier))
+        key := provider + "|" + tier
+        if score, ok := lookup[key]; ok {
             node.TechScore = score
         } else {
-            log.Printf("Warning: no tech score found for service tier %q on node %q", node.ServiceTier, node.Name)
-            node.TechScore = 0.5 // neutral default if tier not found
+            log.Printf("Warning: no tech score found for provider %q tier %q on node %q", node.Provider, node.ServiceTier, node.Name)
+            node.TechScore = 0.5
         }
     }
 
