@@ -1,0 +1,12 @@
+Node,Type,Provider,Service Tier
+Mojang Authentication Service,Functional,,
+Session Server,Functional,,
+Profile & Username Service,Functional,,
+Minecraft Launcher Backend,Functional,,
+Multiplayer Game Servers,Functional,,
+Marketplace & DLC,Functional,,
+Patch & Asset CDN,Functional,,
+Mojang Auth Server (self-hosted),Provider,,
+Azure App Service (Standard+),Provider,Azure,App Service (Standard+)
+Azure SQL (General Purpose),Provider,Azure,SQL (General Purpose)
+Azure,Provider,,

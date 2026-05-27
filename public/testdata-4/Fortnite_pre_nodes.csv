@@ -1,0 +1,17 @@
+Node,Type,Provider,Service Tier
+Account Service,Functional,,
+MCP (Profiles & Inventory),Functional,,
+Matchmaking Service,Functional,,
+Game Server,Functional,,
+Epic Games Store,Functional,,
+Friends & Social Service,Functional,,
+Notification Service,Functional,,
+Patch & Asset CDN,Functional,,
+MongoDB Atlas M30+ replica set,Provider,MongoDB Atlas,M30+ replica set
+AWS Database ElastiCache (single node),Provider,AWS Database,ElastiCache (single node)
+AWS Compute EC2 M/C/R class (single AZ),Provider,AWS Compute,EC2 M/C/R class (single AZ)
+AWS Compute ECS/EKS (EC2-backed multi-AZ),Provider,AWS Compute,ECS/EKS (EC2-backed multi-AZ)
+AWS Database RDS Multi-AZ (Standby),Provider,AWS Database,RDS Multi-AZ (Standby)
+AWS Networking & Edge CloudFront CDN,Provider,AWS Networking & Edge,CloudFront CDN
+AWS Networking & Edge Route 53 (Standard),Provider,AWS Networking & Edge,Route 53 (Standard)
+AWS Networking & Edge Application Load Balancer,Provider,AWS Networking & Edge,Application Load Balancer

@@ -1,0 +1,15 @@
+Node,Type,Provider,Service Tier
+Lobby & Matchmaking Service,Functional,,
+Game Session Server,Functional,,
+Account & Auth Service,Functional,,
+In-Game Chat,Functional,,
+Reporting & Moderation,Functional,,
+Analytics & Insights,Functional,,
+GCP Cloud Run,Provider,GCP,Cloud Run
+Auth0 B2C,Provider,Auth0,B2C
+GCP Firestore,Provider,GCP,Firestore
+Photon Cloud (Exit Games),Provider,,
+VPS Texas (NA),Provider,,
+VPS Germany (EU),Provider,,
+VPS Japan (Asia),Provider,,
+Cloudflare Business,Provider,Cloudflare,Business
